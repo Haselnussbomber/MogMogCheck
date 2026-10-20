@@ -30,8 +30,8 @@ public partial class MainWindow : SimpleWindow
     private readonly SpecialShopService _specialShopService;
     private readonly AutoUntrackService _autoUntrackService;
     private readonly ShopItemTable _table;
+    private readonly HashSet<uint> _processedItems = [];
     private bool _hasClearedUntrackedItems;
-    private HashSet<uint> _processedItems = [];
 
     private bool IsConfigWindowOpen => _windowManager.TryGetWindow<ConfigWindow>(out var configWindow) && configWindow.IsOpen;
 
@@ -116,13 +116,16 @@ public partial class MainWindow : SimpleWindow
             ImGui.SameLine();
             DrawCurrency(_specialShopService.CurrencyItem2);
         }
-        ImCursor.Y += 1;
+        ImCursor.Y++;
 
         _table.Draw();
     }
 
     private void DrawCurrency(uint itemId)
     {
+        if (itemId == 0)
+            return;
+
         var startY = ImCursor.Y;
 
         _textureProvider.DrawIcon(_itemService.GetItemIcon(itemId), 32 * ImStyle.Scale);
