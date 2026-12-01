@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.6.2] (2026-12-01)
+
+- **Fixed:** The wrong list of items was displayed for Moogle Treasure Trove: The Second Hunt for Astronomy.
+
 ## [3.6.1] (2026-10-20)
 
 - **Fixed:** The currency display might have shown an item with id 0 when the event is not active.
@@ -168,7 +172,8 @@ Update for Patch 6.5.
 
 First release. 🥳
 
-[Unreleased]: https://github.com/Haselnussbomber/MogMogCheck/compare/v3.6.1...main
+[Unreleased]: https://github.com/Haselnussbomber/MogMogCheck/compare/v3.6.2...main
+[3.6.2]: https://github.com/Haselnussbomber/MogMogCheck/compare/v3.6.1...v3.6.2
 [3.6.1]: https://github.com/Haselnussbomber/MogMogCheck/compare/v3.6.0...v3.6.1
 [3.6.0]: https://github.com/Haselnussbomber/MogMogCheck/compare/v3.5.0...v3.6.0
 [3.5.0]: https://github.com/Haselnussbomber/MogMogCheck/compare/v3.4.1...v3.5.0
