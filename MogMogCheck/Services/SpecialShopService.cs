@@ -52,8 +52,22 @@ public partial class SpecialShopService : IDisposable
         if (_seasonTarget != null && _seasonTarget == manager->EventInfo.SeasonTarget)
             return;
 
+        if (!_excelService.TryGetSubrows<CustomTalkNestHandlers>(720897, out var talkNestHandlers))
+            return;
+
+        // game_script/custom/005/CtsEtcVoyagerMoogle_00566.luab
+        ShopId = manager->EventInfo.SeasonTarget switch
+        {
+            0 => talkNestHandlers[5].NestHandler.RowId,
+            1 => talkNestHandlers[1].NestHandler.RowId,
+            _ => 0
+        };
+
+        if (ShopId == 0)
+            return;
+
         if (!_excelService.TryGetRow<CSBonusSeason>(manager->EventInfo.Season, out var seasonRow) ||
-            !_excelService.TryGetRow<SpecialShop>(ShopId = manager->EventInfo.Season == 0 ? 1769929u : 1770710, out var currentShop))
+            !_excelService.TryGetRow<SpecialShop>(ShopId, out var currentShop))
         {
             Reset();
             return;
