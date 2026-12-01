@@ -17,7 +17,7 @@ public static class ItemServiceExtensions
             // Equipable items for "All Classes"
             if (itemService.TryGetItem(item, out var itemRow)
                 && itemRow.ClassJobCategory.RowId == 1
-                && ServiceLocator.TryGetService<ItemQuantityService>(out var itemQuantityCache)
+                && ServiceProvider.TryGetService<ItemQuantityService>(out var itemQuantityCache)
                 && itemQuantityCache.Get(item) is { } itemQuantity
                 && itemQuantity != 0)
             {
