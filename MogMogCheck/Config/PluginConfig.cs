@@ -73,7 +73,7 @@ public partial class PluginConfig : IPluginConfiguration
 public partial class PluginConfig
 {
     public int Version { get; set; } = CURRENT_CONFIG_VERSION;
-    public Dictionary<uint, uint> TrackedItems = [];
+    public Dictionary<uint, uint> TrackedItems = []; // TODO: also track which currency an item is bought for, so it doesn't show a checkmark on 2 Ulon Horns again? (they could be bought with irregular tomestone I and II on a 2 part event)
     public bool CheckboxMode = true;
     public bool AutoUntrack = true;
     public bool OpenWithMogpendium = true;
