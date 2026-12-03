@@ -1,7 +1,6 @@
 using System.Threading;
 using System.Threading.Tasks;
 using Dalamud.Plugin;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace MogMogCheck;
 
